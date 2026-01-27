@@ -31,13 +31,13 @@
             <div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--lg)">
                 <!-- wp:button {"backgroundColor":"sage-green","textColor":"white","style":{"border":{"radius":"8px"},"spacing":{"padding":{"top":"1rem","bottom":"1rem","left":"2rem","right":"2rem"}},"typography":{"fontSize":"1.0625rem","fontStyle":"normal","fontWeight":"600"}},"className":"is-style-fill"} -->
                 <div class="wp-block-button is-style-fill" style="font-size:1.0625rem;font-style:normal;font-weight:600">
-                    <a class="wp-block-button__link has-white-color has-sage-green-background-color has-text-color has-background wp-element-button" href="/contact/#book" style="border-radius:8px;padding-top:1rem;padding-right:2rem;padding-bottom:1rem;padding-left:2rem">Book Your Assessment</a>
+                    <a class="wp-block-button__link has-white-color has-sage-green-background-color has-text-color has-background wp-element-button" href="/index.php/contact/#book" style="border-radius:8px;padding-top:1rem;padding-right:2rem;padding-bottom:1rem;padding-left:2rem">Book Your Assessment</a>
                 </div>
                 <!-- /wp:button -->
 
                 <!-- wp:button {"backgroundColor":"white","textColor":"sage-dark","style":{"border":{"radius":"8px","width":"2px"},"spacing":{"padding":{"top":"1rem","bottom":"1rem","left":"2rem","right":"2rem"}},"typography":{"fontSize":"1.0625rem"}},"borderColor":"sage-dark","className":"is-style-outline"} -->
                 <div class="wp-block-button is-style-outline" style="font-size:1.0625rem">
-                    <a class="wp-block-button__link has-sage-dark-color has-white-background-color has-text-color has-background has-border-color has-sage-dark-border-color wp-element-button" href="/services/" style="border-width:2px;border-radius:8px;padding-top:1rem;padding-right:2rem;padding-bottom:1rem;padding-left:2rem">View Our Services</a>
+                    <a class="wp-block-button__link has-sage-dark-color has-white-background-color has-text-color has-background has-border-color has-sage-dark-border-color wp-element-button" href="/index.php/services/" style="border-width:2px;border-radius:8px;padding-top:1rem;padding-right:2rem;padding-bottom:1rem;padding-left:2rem">View Our Services</a>
                 </div>
                 <!-- /wp:button -->
             </div>
