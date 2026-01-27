@@ -113,7 +113,7 @@
             <div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--lg)">
                 <!-- wp:button {"backgroundColor":"sage-green","textColor":"white","style":{"border":{"radius":"8px"}},"className":"is-style-fill"} -->
                 <div class="wp-block-button is-style-fill">
-                    <a class="wp-block-button__link has-white-color has-sage-green-background-color has-text-color has-background wp-element-button" href="/contact/#book" style="border-radius:8px">Book an Appointment with Emma</a>
+                    <a class="wp-block-button__link has-white-color has-sage-green-background-color has-text-color has-background wp-element-button" href="/index.php/contact/#book" style="border-radius:8px">Book an Appointment with Emma</a>
                 </div>
                 <!-- /wp:button -->
             </div>
