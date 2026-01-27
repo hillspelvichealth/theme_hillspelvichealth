@@ -21,13 +21,13 @@
     <div class="wp-block-buttons">
         <!-- wp:button {"backgroundColor":"white","textColor":"sage-dark","style":{"border":{"radius":"8px"},"spacing":{"padding":{"top":"1rem","bottom":"1rem","left":"2.5rem","right":"2.5rem"}},"typography":{"fontSize":"1.125rem","fontStyle":"normal","fontWeight":"600"}},"className":"is-style-fill"} -->
         <div class="wp-block-button is-style-fill" style="font-size:1.125rem;font-style:normal;font-weight:600">
-            <a class="wp-block-button__link has-sage-dark-color has-white-background-color has-text-color has-background wp-element-button" href="/contact/#book" style="border-radius:8px;padding-top:1rem;padding-right:2.5rem;padding-bottom:1rem;padding-left:2.5rem">Book Your Assessment</a>
+            <a class="wp-block-button__link has-sage-dark-color has-white-background-color has-text-color has-background wp-element-button" href="/index.php/contact/#book" style="border-radius:8px;padding-top:1rem;padding-right:2.5rem;padding-bottom:1rem;padding-left:2.5rem">Book Your Assessment</a>
         </div>
         <!-- /wp:button -->
 
         <!-- wp:button {"backgroundColor":"transparent","textColor":"white","style":{"border":{"radius":"8px","width":"2px","color":"#ffffff"},"spacing":{"padding":{"top":"1rem","bottom":"1rem","left":"2.5rem","right":"2.5rem"}},"typography":{"fontSize":"1.125rem"}},"className":"is-style-outline"} -->
         <div class="wp-block-button is-style-outline" style="font-size:1.125rem">
-            <a class="wp-block-button__link has-white-color has-transparent-background-color has-text-color has-background has-border-color wp-element-button" href="/contact/" style="border-color:#ffffff;border-width:2px;border-radius:8px;padding-top:1rem;padding-right:2.5rem;padding-bottom:1rem;padding-left:2.5rem">Contact Us</a>
+            <a class="wp-block-button__link has-white-color has-transparent-background-color has-text-color has-background has-border-color wp-element-button" href="/index.php/contact/" style="border-color:#ffffff;border-width:2px;border-radius:8px;padding-top:1rem;padding-right:2.5rem;padding-bottom:1rem;padding-left:2.5rem">Contact Us</a>
         </div>
         <!-- /wp:button -->
     </div>
