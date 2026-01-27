@@ -1,0 +1,695 @@
+/*
+Theme Name: Hills Pelvic Health
+Theme URI: https://hillspelvichealth.com.au
+Author: Hills Pelvic Health
+Author URI: https://hillspelvichealth.com.au
+Description: A modern, accessible, and conversion-focused theme for Hills Pelvic Health - Pelvic Health Physiotherapy services in Perth, Australia. Designed with empathy, privacy, and AHPRA compliance in mind.
+Version: 1.0.0
+Requires at least: 6.4
+Tested up to: 6.9
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: hills-pelvic-health
+Template: twentytwentyfive
+Tags: accessibility-ready, block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style, full-site-editing, one-column, wide-blocks
+
+Hills Pelvic Health - Pelvic Health Physiotherapy
+A sub-brand of Barnes & Co Physiotherapy & Wellness Clinic
+*/
+
+/* ==========================================================================
+   CSS Custom Properties - Hills Pelvic Health Brand
+   ========================================================================== */
+
+:root {
+    /* Primary Colors */
+    --hph-sage-green: #7D9B8C;
+    --hph-sage-light: #A8C4B8;
+    --hph-sage-dark: #5A7668;
+    --hph-eucalyptus: #4A6B5D;
+
+    /* Neutral Colors */
+    --hph-white: #FFFFFF;
+    --hph-off-white: #F8FAF9;
+    --hph-cream: #F5F7F6;
+    --hph-light-gray: #E8EDEB;
+    --hph-medium-gray: #9CA8A3;
+    --hph-dark-gray: #4A5652;
+    --hph-charcoal: #2C3532;
+    --hph-black: #1A1F1D;
+
+    /* Accent Colors */
+    --hph-blush: #E8D5D5;
+    --hph-warm-white: #FDF9F7;
+
+    /* Functional Colors */
+    --hph-success: #68A879;
+    --hph-info: #6B9DAA;
+    --hph-warning: #D4A853;
+    --hph-error: #C67070;
+
+    /* Typography */
+    --hph-font-heading: 'Noto Serif Display', Georgia, 'Times New Roman', serif;
+    --hph-font-body: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    /* Spacing */
+    --hph-spacing-xs: 0.5rem;
+    --hph-spacing-sm: 1rem;
+    --hph-spacing-md: 1.5rem;
+    --hph-spacing-lg: 2rem;
+    --hph-spacing-xl: 3rem;
+    --hph-spacing-2xl: 4rem;
+    --hph-spacing-3xl: 6rem;
+
+    /* Border Radius */
+    --hph-radius-sm: 4px;
+    --hph-radius-md: 8px;
+    --hph-radius-lg: 16px;
+    --hph-radius-xl: 24px;
+    --hph-radius-full: 9999px;
+
+    /* Shadows */
+    --hph-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --hph-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --hph-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    --hph-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1);
+
+    /* Transitions */
+    --hph-transition-fast: 150ms ease;
+    --hph-transition-base: 250ms ease;
+    --hph-transition-slow: 400ms ease;
+}
+
+/* ==========================================================================
+   Base Styles
+   ========================================================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--hph-font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--hph-charcoal);
+    background-color: var(--hph-white);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6,
+.wp-block-heading {
+    font-family: var(--hph-font-heading);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--hph-black);
+    letter-spacing: -0.01em;
+}
+
+h1, .has-h-1-font-size { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+h2, .has-h-2-font-size { font-size: clamp(1.875rem, 4vw, 2.75rem); }
+h3, .has-h-3-font-size { font-size: clamp(1.5rem, 3vw, 2rem); }
+h4, .has-h-4-font-size { font-size: clamp(1.25rem, 2.5vw, 1.5rem); }
+h5, .has-h-5-font-size { font-size: 1.125rem; }
+h6, .has-h-6-font-size { font-size: 1rem; }
+
+/* Links */
+a {
+    color: var(--hph-sage-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--hph-transition-fast);
+}
+
+a:hover,
+a:focus {
+    color: var(--hph-eucalyptus);
+}
+
+/* Focus States - Accessibility */
+:focus-visible {
+    outline: 2px solid var(--hph-sage-green);
+    outline-offset: 2px;
+}
+
+/* Skip Link - Accessibility */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--hph-sage-dark);
+    color: var(--hph-white);
+    padding: 8px 16px;
+    z-index: 100000;
+    transition: top var(--hph-transition-fast);
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ==========================================================================
+   Button Styles
+   ========================================================================== */
+
+.wp-block-button__link,
+.hph-button {
+    font-family: var(--hph-font-body);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0.875rem 2rem;
+    border-radius: var(--hph-radius-md);
+    transition: all var(--hph-transition-base);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+/* Primary Button - Book Now CTA */
+.wp-block-button.is-style-fill .wp-block-button__link,
+.hph-button--primary {
+    background-color: var(--hph-sage-green);
+    color: var(--hph-white);
+    border-color: var(--hph-sage-green);
+}
+
+.wp-block-button.is-style-fill .wp-block-button__link:hover,
+.hph-button--primary:hover {
+    background-color: var(--hph-sage-dark);
+    border-color: var(--hph-sage-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--hph-shadow-md);
+}
+
+/* Outline Button */
+.wp-block-button.is-style-outline .wp-block-button__link,
+.hph-button--outline {
+    background-color: transparent;
+    color: var(--hph-sage-dark);
+    border-color: var(--hph-sage-dark);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link:hover,
+.hph-button--outline:hover {
+    background-color: var(--hph-sage-dark);
+    color: var(--hph-white);
+}
+
+/* ==========================================================================
+   Sticky Book Now CTA
+   ========================================================================== */
+
+.hph-sticky-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--hph-white);
+    padding: 1rem;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    transform: translateY(100%);
+    transition: transform var(--hph-transition-base);
+}
+
+.hph-sticky-cta.is-visible {
+    transform: translateY(0);
+}
+
+.hph-sticky-cta__button {
+    background-color: var(--hph-sage-green);
+    color: var(--hph-white);
+    padding: 0.875rem 2.5rem;
+    border-radius: var(--hph-radius-full);
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all var(--hph-transition-base);
+}
+
+.hph-sticky-cta__button:hover {
+    background-color: var(--hph-sage-dark);
+    transform: scale(1.02);
+}
+
+@media (min-width: 768px) {
+    .hph-sticky-cta {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   Header Styles
+   ========================================================================== */
+
+.wp-block-site-title a {
+    font-family: var(--hph-font-heading);
+    font-weight: 600;
+    color: var(--hph-black);
+    text-decoration: none;
+}
+
+.wp-block-navigation a {
+    font-family: var(--hph-font-body);
+    font-weight: 500;
+    color: var(--hph-charcoal);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    transition: color var(--hph-transition-fast);
+}
+
+.wp-block-navigation a:hover {
+    color: var(--hph-sage-dark);
+}
+
+/* Header Book Now Button */
+.hph-header-cta .wp-block-button__link {
+    padding: 0.625rem 1.5rem;
+    font-size: 0.9375rem;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+
+.hph-hero {
+    background: linear-gradient(135deg, var(--hph-off-white) 0%, var(--hph-cream) 100%);
+    padding: var(--hph-spacing-3xl) var(--hph-spacing-lg);
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+}
+
+.hph-hero__content {
+    max-width: 720px;
+}
+
+.hph-hero__tagline {
+    font-family: var(--hph-font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--hph-sage-dark);
+    margin-bottom: var(--hph-spacing-sm);
+}
+
+.hph-hero__title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin-bottom: var(--hph-spacing-md);
+    color: var(--hph-black);
+}
+
+.hph-hero__description {
+    font-size: 1.25rem;
+    color: var(--hph-dark-gray);
+    margin-bottom: var(--hph-spacing-lg);
+    max-width: 600px;
+}
+
+/* ==========================================================================
+   Trust Indicators
+   ========================================================================== */
+
+.hph-trust-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--hph-spacing-md);
+    margin-top: var(--hph-spacing-lg);
+}
+
+.hph-trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--hph-dark-gray);
+}
+
+.hph-trust-badge svg {
+    width: 20px;
+    height: 20px;
+    color: var(--hph-sage-green);
+}
+
+/* ==========================================================================
+   Services Section
+   ========================================================================== */
+
+.hph-services {
+    padding: var(--hph-spacing-3xl) var(--hph-spacing-lg);
+}
+
+.hph-service-card {
+    background: var(--hph-white);
+    border: 1px solid var(--hph-light-gray);
+    border-radius: var(--hph-radius-lg);
+    padding: var(--hph-spacing-lg);
+    transition: all var(--hph-transition-base);
+}
+
+.hph-service-card:hover {
+    border-color: var(--hph-sage-light);
+    box-shadow: var(--hph-shadow-lg);
+    transform: translateY(-4px);
+}
+
+.hph-service-card__title {
+    font-family: var(--hph-font-heading);
+    font-size: 1.25rem;
+    margin-bottom: var(--hph-spacing-sm);
+}
+
+.hph-service-card__description {
+    color: var(--hph-dark-gray);
+    margin-bottom: var(--hph-spacing-md);
+}
+
+/* ==========================================================================
+   Team/About Section
+   ========================================================================== */
+
+.hph-team-member {
+    display: grid;
+    gap: var(--hph-spacing-xl);
+    align-items: start;
+}
+
+@media (min-width: 768px) {
+    .hph-team-member {
+        grid-template-columns: 300px 1fr;
+    }
+}
+
+.hph-team-member__image {
+    border-radius: var(--hph-radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4/5;
+}
+
+.hph-team-member__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hph-team-member__name {
+    font-family: var(--hph-font-heading);
+    font-size: 1.75rem;
+    margin-bottom: var(--hph-spacing-xs);
+}
+
+.hph-team-member__title {
+    font-size: 1rem;
+    color: var(--hph-sage-dark);
+    font-weight: 500;
+    margin-bottom: var(--hph-spacing-md);
+}
+
+.hph-team-member__bio {
+    color: var(--hph-dark-gray);
+    line-height: 1.8;
+}
+
+.hph-team-member__qualifications {
+    margin-top: var(--hph-spacing-lg);
+    padding-top: var(--hph-spacing-lg);
+    border-top: 1px solid var(--hph-light-gray);
+}
+
+.hph-team-member__qualifications h4 {
+    font-family: var(--hph-font-heading);
+    font-size: 1.125rem;
+    margin-bottom: var(--hph-spacing-sm);
+}
+
+.hph-team-member__qualifications ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.hph-team-member__qualifications li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--hph-dark-gray);
+}
+
+.hph-team-member__qualifications li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 6px;
+    height: 6px;
+    background: var(--hph-sage-green);
+    border-radius: 50%;
+}
+
+/* ==========================================================================
+   Testimonials
+   ========================================================================== */
+
+.hph-testimonial {
+    background: var(--hph-off-white);
+    border-radius: var(--hph-radius-lg);
+    padding: var(--hph-spacing-xl);
+    position: relative;
+}
+
+.hph-testimonial::before {
+    content: '"';
+    font-family: var(--hph-font-heading);
+    font-size: 4rem;
+    color: var(--hph-sage-light);
+    position: absolute;
+    top: var(--hph-spacing-md);
+    left: var(--hph-spacing-lg);
+    line-height: 1;
+}
+
+.hph-testimonial__text {
+    font-size: 1.125rem;
+    font-style: italic;
+    color: var(--hph-charcoal);
+    margin-bottom: var(--hph-spacing-md);
+    position: relative;
+    z-index: 1;
+}
+
+.hph-testimonial__author {
+    font-size: 0.875rem;
+    color: var(--hph-medium-gray);
+}
+
+/* Anonymous testimonial indicator */
+.hph-testimonial--anonymous .hph-testimonial__author::before {
+    content: "— ";
+}
+
+/* ==========================================================================
+   FAQ Section
+   ========================================================================== */
+
+.hph-faq {
+    padding: var(--hph-spacing-3xl) var(--hph-spacing-lg);
+    background: var(--hph-cream);
+}
+
+.hph-faq__item {
+    background: var(--hph-white);
+    border-radius: var(--hph-radius-md);
+    margin-bottom: var(--hph-spacing-sm);
+    overflow: hidden;
+}
+
+.hph-faq__question {
+    width: 100%;
+    text-align: left;
+    padding: var(--hph-spacing-md) var(--hph-spacing-lg);
+    background: none;
+    border: none;
+    font-family: var(--hph-font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--hph-charcoal);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color var(--hph-transition-fast);
+}
+
+.hph-faq__question:hover {
+    background-color: var(--hph-off-white);
+}
+
+.hph-faq__answer {
+    padding: 0 var(--hph-spacing-lg) var(--hph-spacing-md);
+    color: var(--hph-dark-gray);
+}
+
+/* ==========================================================================
+   Contact Form
+   ========================================================================== */
+
+.hph-contact-form {
+    background: var(--hph-white);
+    border-radius: var(--hph-radius-lg);
+    padding: var(--hph-spacing-xl);
+    box-shadow: var(--hph-shadow-md);
+}
+
+.hph-form-field {
+    margin-bottom: var(--hph-spacing-md);
+}
+
+.hph-form-field label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: var(--hph-spacing-xs);
+    color: var(--hph-charcoal);
+}
+
+.hph-form-field input,
+.hph-form-field textarea,
+.hph-form-field select {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--hph-light-gray);
+    border-radius: var(--hph-radius-md);
+    font-family: var(--hph-font-body);
+    font-size: 1rem;
+    transition: border-color var(--hph-transition-fast), box-shadow var(--hph-transition-fast);
+}
+
+.hph-form-field input:focus,
+.hph-form-field textarea:focus,
+.hph-form-field select:focus {
+    border-color: var(--hph-sage-green);
+    box-shadow: 0 0 0 3px rgba(125, 155, 140, 0.15);
+    outline: none;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.hph-footer {
+    background: var(--hph-charcoal);
+    color: var(--hph-light-gray);
+    padding: var(--hph-spacing-3xl) var(--hph-spacing-lg) var(--hph-spacing-lg);
+}
+
+.hph-footer a {
+    color: var(--hph-light-gray);
+    text-decoration: none;
+    transition: color var(--hph-transition-fast);
+}
+
+.hph-footer a:hover {
+    color: var(--hph-sage-light);
+}
+
+.hph-footer__brand {
+    font-family: var(--hph-font-heading);
+    font-size: 1.5rem;
+    color: var(--hph-white);
+    margin-bottom: var(--hph-spacing-sm);
+}
+
+.hph-footer__tagline {
+    font-size: 0.875rem;
+    color: var(--hph-medium-gray);
+    margin-bottom: var(--hph-spacing-lg);
+}
+
+.hph-footer__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: var(--hph-spacing-lg);
+    margin-top: var(--hph-spacing-xl);
+    font-size: 0.875rem;
+    color: var(--hph-medium-gray);
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
+.hph-text-center { text-align: center; }
+.hph-text-left { text-align: left; }
+.hph-text-right { text-align: right; }
+
+.hph-mb-0 { margin-bottom: 0; }
+.hph-mb-sm { margin-bottom: var(--hph-spacing-sm); }
+.hph-mb-md { margin-bottom: var(--hph-spacing-md); }
+.hph-mb-lg { margin-bottom: var(--hph-spacing-lg); }
+.hph-mb-xl { margin-bottom: var(--hph-spacing-xl); }
+
+.hph-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 767px) {
+    .hph-hero {
+        padding: var(--hph-spacing-xl) var(--hph-spacing-md);
+        min-height: auto;
+    }
+
+    .hph-hero__description {
+        font-size: 1.125rem;
+    }
+
+    body {
+        padding-bottom: 80px; /* Space for sticky CTA */
+    }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+    .hph-sticky-cta,
+    .wp-block-navigation,
+    .hph-header-cta {
+        display: none !important;
+    }
+
+    body {
+        font-size: 12pt;
+        color: #000;
+        background: #fff;
+    }
+
+    a {
+        color: #000;
+        text-decoration: underline;
+    }
+}
