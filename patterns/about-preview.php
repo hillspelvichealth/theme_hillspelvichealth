@@ -47,7 +47,7 @@
             <div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--md)">
                 <!-- wp:button {"backgroundColor":"sage-green","textColor":"white","style":{"border":{"radius":"8px"}},"className":"is-style-fill"} -->
                 <div class="wp-block-button is-style-fill">
-                    <a class="wp-block-button__link has-white-color has-sage-green-background-color has-text-color has-background wp-element-button" href="/about/" style="border-radius:8px">Learn More About Emma</a>
+                    <a class="wp-block-button__link has-white-color has-sage-green-background-color has-text-color has-background wp-element-button" href="/index.php/about/" style="border-radius:8px">Learn More About Emma</a>
                 </div>
                 <!-- /wp:button -->
             </div>
