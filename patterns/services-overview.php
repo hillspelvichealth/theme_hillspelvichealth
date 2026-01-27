@@ -65,7 +65,7 @@
                 <!-- /wp:paragraph -->
 
                 <!-- wp:paragraph -->
-                <p><a href="/services/pregnancy-postnatal/">Learn more &rarr;</a></p>
+                <p><a href="/index.php/services/pregnancy-postnatal/">Learn more &rarr;</a></p>
                 <!-- /wp:paragraph -->
             </div>
             <!-- /wp:group -->
