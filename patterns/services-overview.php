@@ -41,7 +41,7 @@
                 <!-- /wp:paragraph -->
 
                 <!-- wp:paragraph -->
-                <p><a href="/services/pelvic-floor-assessment/">Learn more &rarr;</a></p>
+                <p><a href="/index.php/services/pelvic-floor-assessment/">Learn more &rarr;</a></p>
                 <!-- /wp:paragraph -->
             </div>
             <!-- /wp:group -->
