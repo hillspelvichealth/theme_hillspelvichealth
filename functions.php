@@ -124,7 +124,7 @@ function hph_add_schema_markup() {
             'postalCode' => '6076',
             'addressCountry' => 'AU',
         ),
-        'areaServed' => array('Kalamunda', 'Perth Hills', 'Lesmurdie', 'Gooseberry Hill', 'Walliston', 'Bickley', 'Forrestfield', 'High Wycombe', 'Maida Vale', 'Mundaring'),
+        'areaServed' => array('Perth Hills', 'Perth', 'Western Australia'),
         'medicalSpecialty' => 'Physiotherapy',
         'isAcceptingNewPatients' => true,
         'availableService' => array_map(function ($name) {

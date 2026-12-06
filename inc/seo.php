@@ -291,7 +291,7 @@ function hph_llms_txt() {
     $lines = array(
         '# Hills Pelvic Health',
         '',
-        '> Pelvic health physiotherapy in Kalamunda, Western Australia (Perth Hills), for women and men. A service of Barnes & Co Physiotherapy & Wellness Clinic, run by physiotherapist Emma Bolton.',
+        '> Pelvic health physiotherapy for women and men from across the Perth Hills, Perth and Western Australia, based in Kalamunda. A service of Barnes & Co Physiotherapy & Wellness Clinic, run by physiotherapist Emma Bolton.',
         '',
         '- Address: Shop 6, 10 Central Mall, Kalamunda WA 6076 (inside Barnes & Co Physiotherapy & Wellness Clinic)',
         '- Phone: 08 9293 4422',
