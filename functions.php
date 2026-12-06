@@ -124,7 +124,7 @@ function hph_add_schema_markup() {
             'postalCode' => '6076',
             'addressCountry' => 'AU',
         ),
-        'areaServed' => array('Kalamunda', 'Perth Hills', 'Lesmurdie', 'Gooseberry Hill', 'Walliston', 'Bickley', 'Forrestfield', 'High Wycombe', 'Maida Vale', 'Mundaring'),
+        'areaServed' => array('Perth Hills', 'Perth', 'Western Australia'),
         'medicalSpecialty' => 'Physiotherapy',
         'isAcceptingNewPatients' => true,
         'availableService' => array_map(function ($name) {
@@ -136,7 +136,7 @@ function hph_add_schema_markup() {
             'name' => 'Emma Bolton',
             'jobTitle' => 'Pelvic Health Physiotherapist',
             'alumniOf' => array('@type' => 'CollegeOrUniversity', 'name' => 'Curtin University'),
-            'url' => home_url('/about/'),
+            'url' => get_permalink(get_page_by_path('about')) ?: home_url('/'),
         ),
         'parentOrganization' => array(
             '@type' => 'Physiotherapy',
