@@ -136,7 +136,7 @@ function hph_add_schema_markup() {
             'name' => 'Emma Bolton',
             'jobTitle' => 'Pelvic Health Physiotherapist',
             'alumniOf' => array('@type' => 'CollegeOrUniversity', 'name' => 'Curtin University'),
-            'url' => home_url('/about/'),
+            'url' => get_permalink(get_page_by_path('about')) ?: home_url('/'),
         ),
         'parentOrganization' => array(
             '@type' => 'Physiotherapy',

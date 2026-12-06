@@ -259,7 +259,7 @@ add_action('init', 'hph_redirect_index_php_urls', 1);
  */
 function hph_robots_txt($output, $public) {
     if ($public && false === strpos($output, 'Sitemap:')) {
-        $output .= "\nSitemap: " . home_url('/wp-sitemap.xml') . "\n";
+        $output .= "\nSitemap: " . get_sitemap_url('index') . "\n";
     }
     return $output;
 }
@@ -284,9 +284,14 @@ add_filter('wp_sitemaps_posts_query_args', 'hph_sitemap_exclude', 10, 2);
  */
 function hph_llms_txt() {
     $uri = isset($_SERVER['REQUEST_URI']) ? strtok(wp_unslash($_SERVER['REQUEST_URI']), '?') : '';
-    if ('/llms.txt' !== $uri) {
+    if (!in_array($uri, array('/llms.txt', '/index.php/llms.txt'), true)) {
         return;
     }
+
+    $link = function ($slug) {
+        $page = get_page_by_path($slug);
+        return $page ? get_permalink($page) : home_url('/');
+    };
 
     $lines = array(
         '# Hills Pelvic Health',
@@ -304,11 +309,11 @@ function hph_llms_txt() {
         '## Pages',
         '',
         '- [Home](' . home_url('/') . '): overview of the service',
-        '- [About Emma Bolton](' . home_url('/about/') . '): qualifications, experience and approach',
-        '- [Services](' . home_url('/services/') . '): conditions treated and treatment options',
-        '- [Pelvic floor assessment](' . home_url('/pelvic-floor-assessment/') . '): what happens at the first appointment',
-        '- [FAQ](' . home_url('/faq/') . '): referrals, rebates, internal examinations and more',
-        '- [Contact and booking](' . home_url('/contact/') . '): location, parking and booking',
+        '- [About Emma Bolton](' . $link('about') . '): qualifications, experience and approach',
+        '- [Services](' . $link('services') . '): conditions treated and treatment options',
+        '- [Pelvic floor assessment](' . $link('pelvic-floor-assessment') . '): what happens at the first appointment',
+        '- [FAQ](' . $link('faq') . '): referrals, rebates, internal examinations and more',
+        '- [Contact and booking](' . $link('contact') . '): location, parking and booking',
         '',
         '## Related',
         '',
