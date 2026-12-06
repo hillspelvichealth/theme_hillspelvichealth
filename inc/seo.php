@@ -322,8 +322,9 @@ function hph_llms_txt() {
     $services = get_page_by_path('services');
     if ($services) {
         foreach (get_pages(array('parent' => $services->ID, 'sort_column' => 'menu_order,post_title')) as $child) {
-            $excerpt = trim(wp_strip_all_tags(get_the_excerpt($child)));
-            $lines[] = '- [' . get_the_title($child) . '](' . get_permalink($child) . ')' . ($excerpt ? ': ' . $excerpt : '');
+            $excerpt = html_entity_decode(trim(wp_strip_all_tags(get_the_excerpt($child))), ENT_QUOTES, 'UTF-8');
+            $title   = html_entity_decode(get_the_title($child), ENT_QUOTES, 'UTF-8');
+            $lines[] = '- [' . $title . '](' . get_permalink($child) . ')' . ($excerpt ? ': ' . $excerpt : '');
         }
     }
 
