@@ -44,7 +44,7 @@
                 <div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--md)">
                     <!-- wp:button {"backgroundColor":"sage-green","textColor":"white","width":100,"style":{"border":{"radius":"8px"}},"className":"is-style-fill"} -->
                     <div class="wp-block-button has-custom-width wp-block-button__width-100 is-style-fill">
-                        <a class="wp-block-button__link has-white-color has-sage-green-background-color has-text-color has-background wp-element-button" href="https://healthengine.com.au/book/hills-pelvic-health?service=initial-assessment" target="_blank" rel="noopener noreferrer" style="border-radius:8px">Book Initial Assessment</a>
+                        <a class="wp-block-button__link has-white-color has-sage-green-background-color has-text-color has-background wp-element-button" href="https://hills-pelvic-health.au5.cliniko.com/bookings" target="_blank" rel="noopener noreferrer" style="border-radius:8px">Book Initial Assessment</a>
                     </div>
                     <!-- /wp:button -->
                 </div>
@@ -78,7 +78,7 @@
                 <div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--md)">
                     <!-- wp:button {"backgroundColor":"white","textColor":"sage-dark","width":100,"style":{"border":{"radius":"8px","width":"2px"}},"borderColor":"sage-dark","className":"is-style-outline"} -->
                     <div class="wp-block-button has-custom-width wp-block-button__width-100 is-style-outline">
-                        <a class="wp-block-button__link has-sage-dark-color has-white-background-color has-text-color has-background has-border-color has-sage-dark-border-color wp-element-button" href="https://healthengine.com.au/book/hills-pelvic-health?service=follow-up" target="_blank" rel="noopener noreferrer" style="border-width:2px;border-radius:8px">Book Follow-Up</a>
+                        <a class="wp-block-button__link has-sage-dark-color has-white-background-color has-text-color has-background has-border-color has-sage-dark-border-color wp-element-button" href="https://hills-pelvic-health.au5.cliniko.com/bookings" target="_blank" rel="noopener noreferrer" style="border-width:2px;border-radius:8px">Book Follow-Up</a>
                     </div>
                     <!-- /wp:button -->
                 </div>
@@ -112,7 +112,7 @@
                 <div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--md)">
                     <!-- wp:button {"backgroundColor":"white","textColor":"sage-dark","width":100,"style":{"border":{"radius":"8px","width":"2px"}},"borderColor":"sage-dark","className":"is-style-outline"} -->
                     <div class="wp-block-button has-custom-width wp-block-button__width-100 is-style-outline">
-                        <a class="wp-block-button__link has-sage-dark-color has-white-background-color has-text-color has-background has-border-color has-sage-dark-border-color wp-element-button" href="https://healthengine.com.au/book/hills-pelvic-health?service=postnatal" target="_blank" rel="noopener noreferrer" style="border-width:2px;border-radius:8px">Book Postnatal Check</a>
+                        <a class="wp-block-button__link has-sage-dark-color has-white-background-color has-text-color has-background has-border-color has-sage-dark-border-color wp-element-button" href="https://hills-pelvic-health.au5.cliniko.com/bookings" target="_blank" rel="noopener noreferrer" style="border-width:2px;border-radius:8px">Book Postnatal Check</a>
                     </div>
                     <!-- /wp:button -->
                 </div>

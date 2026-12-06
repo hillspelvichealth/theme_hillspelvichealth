@@ -42,7 +42,7 @@ function hph_add_google_analytics() {
 
         // Track booking button clicks
         document.addEventListener('DOMContentLoaded', function() {
-            document.querySelectorAll('a[href*="healthengine"], a[href*="#book"]').forEach(function(btn) {
+            document.querySelectorAll('a[href*="cliniko"], a[href*="#book"]').forEach(function(btn) {
                 btn.addEventListener('click', function() {
                     gtag('event', 'booking_click', {
                         'event_category': 'engagement',
