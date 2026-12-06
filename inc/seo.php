@@ -45,6 +45,38 @@ function hph_seo_pages() {
             'title' => 'Pelvic Floor Assessment Kalamunda | Hills Pelvic Health',
             'description' => 'What happens at a 60-minute pelvic floor assessment at Hills Pelvic Health in Kalamunda: your history, real-time ultrasound and optional internal examination with consent.',
         ),
+        'bladder' => array(
+            'title' => 'Bladder Leakage & Overactive Bladder Physio | Hills Pelvic Health',
+            'description' => 'Physiotherapy in Kalamunda for bladder leakage, urgency, frequency, overactive bladder and difficulty emptying, for women and men. No referral needed.',
+        ),
+        'bowel' => array(
+            'title' => 'Constipation & Bowel Control Physio | Hills Pelvic Health',
+            'description' => 'Pelvic floor physiotherapy in Kalamunda for constipation, difficulty emptying, bowel urgency and faecal incontinence, for women and men.',
+        ),
+        'prolapse-pessaries' => array(
+            'title' => 'Prolapse & Pessary Fitting Kalamunda | Hills Pelvic Health',
+            'description' => 'Pelvic organ prolapse assessment, management and pessary fitting in Kalamunda with pelvic health physiotherapist Emma Bolton.',
+        ),
+        'pregnancy' => array(
+            'title' => 'Pregnancy Physiotherapy Kalamunda | Hills Pelvic Health',
+            'description' => 'Pregnancy physiotherapy in Kalamunda: pelvic girdle pain, pelvic floor care, bladder leakage, birth preparation and obstetric TENS for labour.',
+        ),
+        'postnatal' => array(
+            'title' => 'Postnatal Physio & Pelvic Floor Checks | Hills Pelvic Health',
+            'description' => 'Postnatal physiotherapy in Kalamunda: six-week pelvic floor checks, abdominal separation, return to exercise, perineal recovery and breastfeeding support.',
+        ),
+        'pelvic-pain' => array(
+            'title' => 'Pelvic Pain & Endometriosis Physio | Hills Pelvic Health',
+            'description' => 'Physiotherapy in Kalamunda for persistent pelvic pain, painful sex, vulvodynia and pelvic floor dysfunction linked to endometriosis or adenomyosis.',
+        ),
+        'menopause' => array(
+            'title' => 'Menopause Pelvic Floor Physio | Hills Pelvic Health',
+            'description' => 'Menopause pelvic floor physiotherapy in Kalamunda: genitourinary syndrome of menopause, vaginal dryness, bladder symptoms, painful sex and prolapse.',
+        ),
+        'mens-pelvic-health' => array(
+            'title' => 'Men\'s Pelvic Health Physio Kalamunda | Hills Pelvic Health',
+            'description' => 'Men\'s pelvic health physiotherapy in Kalamunda: bladder and bowel problems, and pelvic floor training before and after prostate surgery.',
+        ),
         'privacy-policy' => array(
             'title' => 'Privacy Policy | Hills Pelvic Health',
             'description' => 'How Hills Pelvic Health collects, uses and protects your personal and health information.',
@@ -161,57 +193,7 @@ function hph_service_schema() {
 }
 add_action('wp_head', 'hph_service_schema');
 
-/**
- * FAQ structured data for the FAQ page.
- */
-function hph_faq_schema() {
-    if (!is_page('faq')) {
-        return;
-    }
-
-    $faqs = array(
-        array(
-            'question' => 'Do I need a referral to see a pelvic health physiotherapist?',
-            'answer' => 'No. You can book directly. You only need a GP referral if you want to claim a Medicare rebate under a GP Chronic Condition Management Plan. Private health insurance claims don\'t need a referral.',
-        ),
-        array(
-            'question' => 'Can I claim my appointments through Medicare?',
-            'answer' => 'Yes, if your GP has prepared a GP Chronic Condition Management Plan (formerly a CDM or EPC plan) and referred you. Medicare covers part of the fee for up to 5 allied health visits per calendar year, and there is still a gap payment.',
-        ),
-        array(
-            'question' => 'What happens during my first appointment?',
-            'answer' => 'Your first appointment is 60 minutes. We talk about your symptoms, history and goals, then do an assessment that suits you. This may include real-time ultrasound and, only where clinically useful and with your consent, an internal examination.',
-        ),
-        array(
-            'question' => 'Is pelvic health physiotherapy just for women who\'ve had babies?',
-            'answer' => 'No. Pelvic floor problems can affect women at every stage of life, including around menopause and after surgery. Emma also sees men for bladder and bowel problems and before and after prostate surgery.',
-        ),
-        array(
-            'question' => 'Can I see a pelvic health physio while pregnant?',
-            'answer' => 'Yes. Pelvic health physiotherapy can help throughout pregnancy. Assessment and treatment depend on your stage of pregnancy and symptoms, and internal examinations are generally avoided in early pregnancy.',
-        ),
-    );
-
-    $schema = array(
-        '@context' => 'https://schema.org',
-        '@type' => 'FAQPage',
-        'mainEntity' => array(),
-    );
-
-    foreach ($faqs as $faq) {
-        $schema['mainEntity'][] = array(
-            '@type' => 'Question',
-            'name' => $faq['question'],
-            'acceptedAnswer' => array(
-                '@type' => 'Answer',
-                'text' => $faq['answer'],
-            ),
-        );
-    }
-
-    echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
-}
-add_action('wp_head', 'hph_faq_schema');
+/* FAQ structured data lives in the FAQ page template so it always matches the visible answers. */
 
 /**
  * Breadcrumb structured data.
@@ -276,6 +258,14 @@ function hph_robots_txt($output, $public) {
 add_filter('robots_txt', 'hph_robots_txt', 10, 2);
 
 /**
+ * Only list pages in the sitemap: no author or category sitemaps.
+ */
+function hph_sitemap_providers($provider, $name) {
+    return in_array($name, array('users', 'taxonomies'), true) ? false : $provider;
+}
+add_filter('wp_sitemaps_add_provider', 'hph_sitemap_providers', 10, 2);
+
+/**
  * Keep the sample page out of the sitemap if it still exists.
  */
 function hph_sitemap_exclude($args, $post_type) {
@@ -325,11 +315,25 @@ function hph_llms_txt() {
         '- [FAQ](' . $link('faq') . '): referrals, rebates, internal examinations and more',
         '- [Contact and booking](' . $link('contact') . '): location, parking and booking',
         '',
+        '## Conditions',
+        '',
+    );
+
+    $services = get_page_by_path('services');
+    if ($services) {
+        foreach (get_pages(array('parent' => $services->ID, 'sort_column' => 'menu_order,post_title')) as $child) {
+            $excerpt = trim(wp_strip_all_tags(get_the_excerpt($child)));
+            $lines[] = '- [' . get_the_title($child) . '](' . get_permalink($child) . ')' . ($excerpt ? ': ' . $excerpt : '');
+        }
+    }
+
+    $lines = array_merge($lines, array(
+        '',
         '## Related',
         '',
         '- [Barnes & Co Physiotherapy & Wellness Clinic](https://www.barnesphysiotherapy.com.au/): the physiotherapy clinic Hills Pelvic Health operates within',
         '- [Pelvic health at Barnes & Co](https://www.barnesphysiotherapy.com.au/pelvic-health/)',
-    );
+    ));
 
     status_header(200);
     header('Content-Type: text/plain; charset=utf-8');
