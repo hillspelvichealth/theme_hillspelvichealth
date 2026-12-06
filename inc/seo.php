@@ -126,6 +126,16 @@ function hph_meta_tags() {
 add_action('wp_head', 'hph_meta_tags', 1);
 
 /**
+ * Canonical link for the homepage (WordPress adds one for other pages).
+ */
+function hph_front_canonical() {
+    if (is_front_page() && !is_singular()) {
+        echo '<link rel="canonical" href="' . esc_url(home_url('/')) . '">' . "\n";
+    }
+}
+add_action('wp_head', 'hph_front_canonical', 2);
+
+/**
  * Structured data for the first appointment page.
  */
 function hph_service_schema() {
