@@ -35,7 +35,7 @@
                 <div class="wp-block-buttons">
                     <!-- wp:button {"backgroundColor":"sage-green","textColor":"white","style":{"border":{"radius":"8px"}},"className":"is-style-fill"} -->
                     <div class="wp-block-button is-style-fill">
-                        <a class="wp-block-button__link has-white-color has-sage-green-background-color has-text-color has-background wp-element-button" href="/index.php/contact/#book" style="border-radius:8px">Book Assessment</a>
+                        <a class="wp-block-button__link has-white-color has-sage-green-background-color has-text-color has-background wp-element-button" href="/contact/#book" style="border-radius:8px">Book Assessment</a>
                     </div>
                     <!-- /wp:button -->
                 </div>
@@ -73,7 +73,7 @@
                 <div class="wp-block-buttons">
                     <!-- wp:button {"backgroundColor":"sage-green","textColor":"white","style":{"border":{"radius":"8px"}},"className":"is-style-fill"} -->
                     <div class="wp-block-button is-style-fill">
-                        <a class="wp-block-button__link has-white-color has-sage-green-background-color has-text-color has-background wp-element-button" href="/index.php/contact/#book" style="border-radius:8px">Book Appointment</a>
+                        <a class="wp-block-button__link has-white-color has-sage-green-background-color has-text-color has-background wp-element-button" href="/contact/#book" style="border-radius:8px">Book Appointment</a>
                     </div>
                     <!-- /wp:button -->
                 </div>

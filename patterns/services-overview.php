@@ -41,7 +41,7 @@
                 <!-- /wp:paragraph -->
 
                 <!-- wp:paragraph -->
-                <p><a href="/index.php/services/pelvic-floor-assessment/">Learn more &rarr;</a></p>
+                <p><a href="/pelvic-floor-assessment/">Learn more &rarr;</a></p>
                 <!-- /wp:paragraph -->
             </div>
             <!-- /wp:group -->
@@ -65,7 +65,7 @@
                 <!-- /wp:paragraph -->
 
                 <!-- wp:paragraph -->
-                <p><a href="/index.php/services/pregnancy-postnatal/">Learn more &rarr;</a></p>
+                <p><a href="/services/pregnancy-postnatal/">Learn more &rarr;</a></p>
                 <!-- /wp:paragraph -->
             </div>
             <!-- /wp:group -->
@@ -89,7 +89,7 @@
                 <!-- /wp:paragraph -->
 
                 <!-- wp:paragraph -->
-                <p><a href="/index.php/services/incontinence/">Learn more &rarr;</a></p>
+                <p><a href="/services/incontinence/">Learn more &rarr;</a></p>
                 <!-- /wp:paragraph -->
             </div>
             <!-- /wp:group -->
@@ -119,7 +119,7 @@
                 <!-- /wp:paragraph -->
 
                 <!-- wp:paragraph -->
-                <p><a href="/index.php/services/pelvic-organ-prolapse/">Learn more &rarr;</a></p>
+                <p><a href="/services/pelvic-organ-prolapse/">Learn more &rarr;</a></p>
                 <!-- /wp:paragraph -->
             </div>
             <!-- /wp:group -->
@@ -143,7 +143,7 @@
                 <!-- /wp:paragraph -->
 
                 <!-- wp:paragraph -->
-                <p><a href="/index.php/services/pelvic-pain/">Learn more &rarr;</a></p>
+                <p><a href="/services/pelvic-pain/">Learn more &rarr;</a></p>
                 <!-- /wp:paragraph -->
             </div>
             <!-- /wp:group -->
@@ -167,7 +167,7 @@
                 <!-- /wp:paragraph -->
 
                 <!-- wp:paragraph -->
-                <p><a href="/index.php/services/breastfeeding/">Learn more &rarr;</a></p>
+                <p><a href="/services/breastfeeding/">Learn more &rarr;</a></p>
                 <!-- /wp:paragraph -->
             </div>
             <!-- /wp:group -->
@@ -181,7 +181,7 @@
     <div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--xl)">
         <!-- wp:button {"backgroundColor":"sage-green","textColor":"white","style":{"border":{"radius":"8px"}},"className":"is-style-fill"} -->
         <div class="wp-block-button is-style-fill">
-            <a class="wp-block-button__link has-white-color has-sage-green-background-color has-text-color has-background wp-element-button" href="/index.php/services/" style="border-radius:8px">View All Services</a>
+            <a class="wp-block-button__link has-white-color has-sage-green-background-color has-text-color has-background wp-element-button" href="/services/" style="border-radius:8px">View All Services</a>
         </div>
         <!-- /wp:button -->
     </div>

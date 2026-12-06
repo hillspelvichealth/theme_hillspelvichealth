@@ -18,7 +18,7 @@
     <!-- /wp:heading -->
 
     <!-- wp:paragraph {"align":"center","textColor":"dark-gray","fontSize":"large"} -->
-    <p class="has-text-align-center has-dark-gray-color has-text-color has-large-font-size">Find answers to frequently asked questions about our services, Medicare rebates, what to expect, and more. Can't find what you're looking for? <a href="/index.php/contact/">Contact us</a>.</p>
+    <p class="has-text-align-center has-dark-gray-color has-text-color has-large-font-size">Find answers to frequently asked questions about our services, Medicare rebates, what to expect, and more. Can't find what you're looking for? <a href="/contact/">Contact us</a>.</p>
     <!-- /wp:paragraph -->
 
 </div>

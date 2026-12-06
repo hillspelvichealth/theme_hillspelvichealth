@@ -13,6 +13,7 @@ if (!defined('ABSPATH')) {
 define('HPH_THEME_VERSION', '1.0.0');
 define('HPH_THEME_DIR', get_stylesheet_directory());
 define('HPH_THEME_URI', get_stylesheet_directory_uri());
+define('HPH_BOOKING_URL', 'https://hills-pelvic-health.au5.cliniko.com/bookings');
 
 /**
  * Enqueue Google Fonts
@@ -46,7 +47,7 @@ function hph_enqueue_scripts() {
     wp_localize_script('hph-main', 'hphData', array(
         'ajaxUrl' => admin_url('admin-ajax.php'),
         'nonce' => wp_create_nonce('hph_nonce'),
-        'bookingUrl' => 'https://healthengine.com.au/book/hills-pelvic-health'
+        'bookingUrl' => HPH_BOOKING_URL
     ));
 }
 add_action('wp_enqueue_scripts', 'hph_enqueue_scripts');
@@ -81,109 +82,79 @@ function hph_add_image_sizes() {
 add_action('after_setup_theme', 'hph_add_image_sizes');
 
 /**
- * Add LocalBusiness schema markup
+ * Business details (schema.org) for Google and AI assistants.
+ * Output on the homepage, About and Contact pages.
  */
 function hph_add_schema_markup() {
-    if (is_front_page()) {
-        $schema = array(
-            '@context' => 'https://schema.org',
-            '@type' => 'MedicalBusiness',
-            '@id' => 'https://hillspelvichealth.com.au/#organization',
-            'name' => 'Hills Pelvic Health',
-            'alternateName' => 'Hills Pelvic Health Physiotherapy',
-            'description' => 'Specialist pelvic health physiotherapy services in Perth Hills. Expert care for bladder, bowel, pelvic floor, and postnatal concerns.',
-            'url' => 'https://hillspelvichealth.com.au',
-            'telephone' => '+61-8-XXXX-XXXX',
-            'email' => 'info@hillspelvichealth.com.au',
-            'address' => array(
-                '@type' => 'PostalAddress',
-                'addressLocality' => 'Perth',
-                'addressRegion' => 'WA',
-                'addressCountry' => 'AU'
-            ),
-            'geo' => array(
-                '@type' => 'GeoCoordinates',
-                'latitude' => '-31.9505',
-                'longitude' => '115.8605'
-            ),
-            'priceRange' => '$$',
-            'openingHoursSpecification' => array(
-                array(
-                    '@type' => 'OpeningHoursSpecification',
-                    'dayOfWeek' => array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'),
-                    'opens' => '08:00',
-                    'closes' => '18:00'
-                )
-            ),
-            'medicalSpecialty' => array(
-                'Physical Therapy',
-                'Women\'s Health',
-                'Pelvic Floor Rehabilitation'
-            ),
-            'availableService' => array(
-                array(
-                    '@type' => 'MedicalProcedure',
-                    'name' => 'Pelvic Floor Assessment',
-                    'procedureType' => 'http://schema.org/PhysicalExam'
-                ),
-                array(
-                    '@type' => 'MedicalProcedure',
-                    'name' => 'Postnatal Physiotherapy',
-                    'procedureType' => 'http://schema.org/TherapeuticProcedure'
-                ),
-                array(
-                    '@type' => 'MedicalProcedure',
-                    'name' => 'Incontinence Treatment',
-                    'procedureType' => 'http://schema.org/TherapeuticProcedure'
-                )
-            ),
-            'parentOrganization' => array(
-                '@type' => 'MedicalOrganization',
-                'name' => 'Barnes & Co Physiotherapy & Wellness Clinic',
-                'url' => 'https://www.barnesphysiotherapy.com.au'
-            ),
-            'sameAs' => array(
-                'https://www.facebook.com/hillspelvichealth',
-                'https://www.instagram.com/hillspelvichealth'
-            ),
-            'hasCredential' => array(
-                array(
-                    '@type' => 'EducationalOccupationalCredential',
-                    'credentialCategory' => 'AHPRA Registration'
-                )
-            )
-        );
-
-        echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) . '</script>' . "\n";
-    }
-}
-add_action('wp_head', 'hph_add_schema_markup');
-
-/**
- * Add meta tags for SEO
- */
-function hph_add_meta_tags() {
-    // Only add on front-end
-    if (is_admin()) {
+    if (!(is_front_page() || is_page(array('about', 'contact')))) {
         return;
     }
 
-    $description = 'Hills Pelvic Health offers expert pelvic health physiotherapy in Perth. Specialising in bladder, bowel, pelvic floor, pregnancy and postnatal care. Medicare rebates available.';
+    $services = array(
+        'Pelvic floor assessment',
+        'Bladder leakage, urgency and overactive bladder',
+        'Constipation, bowel urgency and faecal incontinence',
+        'Pelvic organ prolapse management',
+        'Pessary fitting and management',
+        'Pregnancy pelvic girdle pain and birth preparation',
+        'Postnatal pelvic floor rehabilitation',
+        'Abdominal separation (diastasis recti)',
+        'Pelvic pain, painful intercourse and vulvodynia',
+        'Endometriosis-related pelvic floor dysfunction',
+        'Breastfeeding concerns: blocked ducts and mastitis',
+        'Menopause and genitourinary syndrome of menopause',
+        'Pelvic floor rehabilitation before and after gynaecological surgery',
+        'Men\'s bladder and bowel health and prostate surgery rehabilitation',
+    );
 
-    if (is_front_page()) {
-        echo '<meta name="description" content="' . esc_attr($description) . '">' . "\n";
-        echo '<meta name="keywords" content="pelvic health physio Perth, pelvic floor physiotherapy, postnatal physiotherapy Perth, incontinence treatment, women\'s health physio">' . "\n";
-    }
+    $schema = array(
+        '@context' => 'https://schema.org',
+        '@type' => 'Physiotherapy',
+        '@id' => 'https://hillspelvichealth.com.au/#clinic',
+        'name' => 'Hills Pelvic Health',
+        'url' => 'https://hillspelvichealth.com.au/',
+        'description' => 'Pelvic health physiotherapy in Kalamunda, Western Australia, for women and men with bladder, bowel, prolapse, pregnancy, postnatal, pelvic pain and menopause concerns. A service of Barnes & Co Physiotherapy & Wellness Clinic, run by physiotherapist Emma Bolton.',
+        'telephone' => '+61 8 9293 4422',
+        'email' => 'info@hillspelvichealth.com.au',
+        'address' => array(
+            '@type' => 'PostalAddress',
+            'streetAddress' => 'Shop 6, 10 Central Mall',
+            'addressLocality' => 'Kalamunda',
+            'addressRegion' => 'WA',
+            'postalCode' => '6076',
+            'addressCountry' => 'AU',
+        ),
+        'areaServed' => array('Kalamunda', 'Perth Hills', 'Lesmurdie', 'Gooseberry Hill', 'Walliston', 'Bickley', 'Forrestfield', 'High Wycombe', 'Maida Vale', 'Mundaring'),
+        'medicalSpecialty' => 'Physiotherapy',
+        'isAcceptingNewPatients' => true,
+        'availableService' => array_map(function ($name) {
+            return array('@type' => 'MedicalTherapy', 'name' => $name);
+        }, $services),
+        'employee' => array(
+            '@type' => 'Person',
+            '@id' => 'https://hillspelvichealth.com.au/#emma-bolton',
+            'name' => 'Emma Bolton',
+            'jobTitle' => 'Pelvic Health Physiotherapist',
+            'alumniOf' => array('@type' => 'CollegeOrUniversity', 'name' => 'Curtin University'),
+            'url' => home_url('/about/'),
+        ),
+        'parentOrganization' => array(
+            '@type' => 'Physiotherapy',
+            '@id' => 'https://www.barnesphysiotherapy.com.au/#clinic',
+            'name' => 'Barnes & Co Physiotherapy & Wellness Clinic',
+            'url' => 'https://www.barnesphysiotherapy.com.au/',
+        ),
+        'potentialAction' => array(
+            '@type' => 'ReserveAction',
+            'target' => HPH_BOOKING_URL,
+        ),
+    );
 
-    // Open Graph
-    echo '<meta property="og:locale" content="en_AU">' . "\n";
-    echo '<meta property="og:type" content="website">' . "\n";
-    echo '<meta property="og:site_name" content="Hills Pelvic Health">' . "\n";
-
-    // Twitter Card
-    echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+    echo '<script type="application/ld+json">' . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 }
-add_action('wp_head', 'hph_add_meta_tags', 1);
+add_action('wp_head', 'hph_add_schema_markup');
+
+/* Meta description, Open Graph and title tags are handled in inc/seo.php */
 
 /**
  * Custom excerpt length
@@ -251,7 +222,7 @@ function hph_register_menus() {
 add_action('init', 'hph_register_menus');
 
 /**
- * Shortcode for HealthEngine booking button
+ * Shortcode for online booking button (Cliniko)
  */
 function hph_booking_button_shortcode($atts) {
     $atts = shortcode_atts(array(
@@ -260,11 +231,7 @@ function hph_booking_button_shortcode($atts) {
         'service' => ''
     ), $atts);
 
-    $booking_url = 'https://healthengine.com.au/book/hills-pelvic-health';
-
-    if (!empty($atts['service'])) {
-        $booking_url .= '?service=' . esc_attr($atts['service']);
-    }
+    $booking_url = HPH_BOOKING_URL;
 
     return sprintf(
         '<a href="%s" class="hph-button %s" target="_blank" rel="noopener noreferrer">%s</a>',
